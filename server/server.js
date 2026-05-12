@@ -1,3 +1,4 @@
+// 1. All imports at the top
 import express from 'express';
 import http from 'http';
 import { Server } from 'socket.io';
@@ -6,11 +7,17 @@ import cookieParser from 'cookie-parser';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
 import connectDB from './config/db.js';
+ add this import here
 
+// 2. dotenv and connectDB
 dotenv.config();
 connectDB();
 
+// 3. app must be declared BEFORE any app.get/app.use
 const app = express();
+
+// 4. THEN your test route
+
 const httpServer = http.createServer(app);
 
 export const io = new Server(httpServer, {
